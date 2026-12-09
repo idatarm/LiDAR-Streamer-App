@@ -1,0 +1,35 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the app for the simulator
+        run: |
+          xcodebuild -project "LiDAR Streamer.xcodeproj" \
+            -target "LiDAR Streamer" \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -derivedDataPath build \
+            IPHONEOS_DEPLOYMENT_TARGET=17.0 \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Test the receiver
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install --quiet numpy
+          .venv/bin/python -m unittest discover -s receiver -p "test_*.py" -v
+
+      - name: Upload the simulator app
+        uses: actions/upload-artifact@v4
+        with:
+          name: LiDAR-Streamer-simulator
+          path: build/Build/Products/Debug-iphonesimulator/*.app
