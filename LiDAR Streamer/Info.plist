@@ -19,6 +19,10 @@
 		<integer>1</integer>
 		<integer>2</integer>
 	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>LiDAR Streamer uses the rear camera and LiDAR scanner to capture depth data for streaming to your computer.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>LiDAR Streamer sends depth frames to your computer over your local network.</string>
 	<key>UILaunchScreen</key>
 	<dict/>
 	<key>UISupportedInterfaceOrientations~ipad</key>
