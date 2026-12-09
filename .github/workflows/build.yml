@@ -17,7 +17,7 @@ jobs:
             -target "LiDAR Streamer" \
             -configuration Debug \
             -sdk iphonesimulator \
-            -derivedDataPath build \
+            SYMROOT="$RUNNER_TEMP/build" \
             IPHONEOS_DEPLOYMENT_TARGET=17.0 \
             CODE_SIGNING_ALLOWED=NO \
             build
@@ -32,4 +32,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: LiDAR-Streamer-simulator
-          path: build/Build/Products/Debug-iphonesimulator/*.app
+          path: ${{ runner.temp }}/build/Debug-iphonesimulator/*.app
